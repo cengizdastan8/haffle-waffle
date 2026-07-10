@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #0d0a0b;
+  --color-brand-brown: #3e2723;
+  --color-brand-choco: #d2691e;
+  --color-brand-red: #d32f2f;
+  --color-brand-light: #fff3e0;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-brand-light font-sans antialiased overflow-x-hidden;
+    /* Ekleme: Hafif karanlık lüks tema */
+    background-image: radial-gradient(circle at 50% 0%, #3e2723 0%, #0d0a0b 70%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(210, 105, 30, 0.8), 0 0 20px rgba(210, 105, 30, 0.4);
+  }
+  .box-glow {
+    box-shadow: 0 0 15px rgba(210, 105, 30, 0.3);
+  }
+}
+
+/* Custom CSS Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(211, 47, 47, 0.6); }
+  50% { opacity: 0.8; text-shadow: 0 0 20px rgba(211, 47, 47, 0.9); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
